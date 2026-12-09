@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>CV vidéo — Adrien Bureau</title>
+    <script src="assets/lib/gsap.min.js"></script>
+    <!-- Timings : seul fichier à modifier après l'enregistrement -->
+    <script src="timings.js"></script>
+    <!-- EQ-DATA:DEBUT (géré par scripts/sync.mjs) -->
+    <!-- EQ-DATA:FIN -->
+    <script src="assets/egaliseur.js"></script>
+    <style>
+      @font-face {
+        font-family: "Big Shoulders";
+        src: url("assets/fonts/BigShoulders-Bold.woff2") format("woff2");
+        font-weight: 700;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Outfit CV";
+        src: url("assets/fonts/Outfit-Bold.woff2") format("woff2");
+        font-weight: 700;
+        font-style: normal;
+      }
+      :root {
+        --fond: #161618;
+        --texte: #f5f5f0;
+        --accent: #ff5f1f;
+        --filet: #4c4c50;
+        --numero: #87878c;
+        --titre: "Big Shoulders", sans-serif;
+        --corps: "Outfit CV", "Outfit", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--fond);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        background: var(--fond);
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .calque {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      .masque {
+        position: absolute;
+        left: 0;
+        overflow: hidden;
+      }
+      .ligne {
+        position: absolute;
+        left: 70px;
+        white-space: nowrap;
+        line-height: 1;
+      }
+
+      /* 1. Nom — Big Shoulders Bold, hauteur de capitale 132 px, ligne de base y = 434 */
+      #nom-masque {
+        top: 270px;
+        width: 1080px;
+        height: 166px;
+      }
+      #nom-texte {
+        top: 18px;
+        font-family: var(--titre);
+        font-size: 164px;
+        color: var(--texte);
+      }
+      #nom-texte .prenom {
+        color: var(--accent);
+      }
+      #nom-filet {
+        position: absolute;
+        left: 70px;
+        top: 437px;
+        width: 940px;
+        height: 10px;
+        background: var(--accent);
+        transform-origin: 0 50%;
+      }
+
+      /* 2. Métier — Outfit Bold 64 px, lignes de base y = 544 et 622 */
+      #metier-masque-1 {
+        top: 468px;
+        width: 1080px;
+        height: 86px;
+      }
+      #metier-masque-2 {
+        top: 546px;
+        width: 1080px;
+        height: 86px;
+      }
+      .metier {
+        top: 20px;
+        font-family: var(--corps);
+        font-size: 64px;
+        color: var(--texte);
+      }
+      #metier-2 {
+        color: var(--accent);
+      }
+
+      /* 3. Égaliseur — 34 barres de 18 px, base y = 1138, hauteur max 420 px */
+      #eq-barres {
+        position: absolute;
+        left: 0;
+        top: 718px;
+        width: 1080px;
+        height: 420px;
+      }
+      .barre {
+        position: absolute;
+        bottom: 0;
+        width: 18px;
+        height: 0;
+        background: var(--texte);
+      }
+      .barre.repere {
+        background: var(--accent);
+      }
+
+      /* 4. Chapitres — filets tous les 48 px à partir de y = 1187 */
+      .ch-filet {
+        position: absolute;
+        left: 70px;
+        width: 940px;
+        height: 2px;
+        background: var(--filet);
+        transform-origin: 0 50%;
+      }
+      .ch-ligne {
+        position: absolute;
+        left: 0;
+        width: 1080px;
+        height: 46px;
+      }
+      .ch-num {
+        position: absolute;
+        left: 71px;
+        top: 8px;
+        line-height: 1;
+        font-family: var(--titre);
+        font-size: 38px;
+        color: var(--numero);
+      }
+      .ch-titre {
+        position: absolute;
+        left: 170px;
+        top: 10px;
+        line-height: 1;
+        font-family: var(--corps);
+        font-size: 32px;
+        color: var(--texte);
+        white-space: nowrap;
+      }
+      /* Chapitre actif au départ : 01 */
+      #ch-ligne-0 .ch-num,
+      #ch-ligne-0 .ch-titre {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="140"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- 1. Nom -->
+      <div id="nom" class="clip calque" data-start="0" data-duration="140" data-track-index="0" data-cv-duree>
+        <div id="nom-masque" class="masque">
+          <div id="nom-texte" class="ligne"><span class="prenom">ADRIEN</span> BUREAU</div>
+        </div>
+        <div id="nom-filet"></div>
+      </div>
+
+      <!-- 2. Métier -->
+      <div id="metier" class="clip calque" data-start="0" data-duration="140" data-track-index="1" data-cv-duree>
+        <div id="metier-masque-1" class="masque">
+          <div id="metier-1" class="ligne metier">RÉGISSEUR GÉNÉRAL</div>
+        </div>
+        <div id="metier-masque-2" class="masque">
+          <div id="metier-2" class="ligne metier">+ RÉGISSEUR SON</div>
+        </div>
+      </div>
+
+      <!-- 3. Égaliseur (34 barres, la 14e en orange) -->
+      <div id="eq" class="clip calque" data-start="0" data-duration="140" data-track-index="2" data-cv-duree>
+        <div id="eq-barres">
+          <div id="barre-01" class="barre" style="left: 70px"></div>
+          <div id="barre-02" class="barre" style="left: 97px"></div>
+          <div id="barre-03" class="barre" style="left: 125px"></div>
+          <div id="barre-04" class="barre" style="left: 153px"></div>
+          <div id="barre-05" class="barre" style="left: 181px"></div>
+          <div id="barre-06" class="barre" style="left: 209px"></div>
+          <div id="barre-07" class="barre" style="left: 237px"></div>
+          <div id="barre-08" class="barre" style="left: 265px"></div>
+          <div id="barre-09" class="barre" style="left: 293px"></div>
+          <div id="barre-10" class="barre" style="left: 321px"></div>
+          <div id="barre-11" class="barre" style="left: 349px"></div>
+          <div id="barre-12" class="barre" style="left: 377px"></div>
+          <div id="barre-13" class="barre" style="left: 405px"></div>
+          <div id="barre-14" class="barre repere" style="left: 433px"></div>
+          <div id="barre-15" class="barre" style="left: 461px"></div>
+          <div id="barre-16" class="barre" style="left: 489px"></div>
+          <div id="barre-17" class="barre" style="left: 517px"></div>
+          <div id="barre-18" class="barre" style="left: 544px"></div>
+          <div id="barre-19" class="barre" style="left: 572px"></div>
+          <div id="barre-20" class="barre" style="left: 600px"></div>
+          <div id="barre-21" class="barre" style="left: 628px"></div>
+          <div id="barre-22" class="barre" style="left: 656px"></div>
+          <div id="barre-23" class="barre" style="left: 684px"></div>
+          <div id="barre-24" class="barre" style="left: 712px"></div>
+          <div id="barre-25" class="barre" style="left: 740px"></div>
+          <div id="barre-26" class="barre" style="left: 768px"></div>
+          <div id="barre-27" class="barre" style="left: 796px"></div>
+          <div id="barre-28" class="barre" style="left: 824px"></div>
+          <div id="barre-29" class="barre" style="left: 852px"></div>
+          <div id="barre-30" class="barre" style="left: 880px"></div>
+          <div id="barre-31" class="barre" style="left: 908px"></div>
+          <div id="barre-32" class="barre" style="left: 936px"></div>
+          <div id="barre-33" class="barre" style="left: 964px"></div>
+          <div id="barre-34" class="barre" style="left: 992px"></div>
+        </div>
+      </div>
+
+      <!-- 4. Chapitres -->
+      <div id="chapitres" class="clip calque" data-start="0" data-duration="140" data-track-index="3" data-cv-duree>
+        <div id="ch-filet-0" class="ch-filet" style="top: 1187px"></div>
+        <div id="ch-ligne-0" class="ch-ligne" style="top: 1189px">
+          <div id="ch-num-0" class="ch-num">01</div>
+          <div id="ch-titre-0" class="ch-titre">PRÉSENTATION</div>
+        </div>
+        <div id="ch-filet-1" class="ch-filet" style="top: 1235px"></div>
+        <div id="ch-ligne-1" class="ch-ligne" style="top: 1237px">
+          <div id="ch-num-1" class="ch-num">02</div>
+          <div id="ch-titre-1" class="ch-titre">RÉGIE GÉNÉRALE</div>
+        </div>
+        <div id="ch-filet-2" class="ch-filet" style="top: 1283px"></div>
+        <div id="ch-ligne-2" class="ch-ligne" style="top: 1285px">
+          <div id="ch-num-2" class="ch-num">03</div>
+          <div id="ch-titre-2" class="ch-titre">LE SON</div>
+        </div>
+        <div id="ch-filet-3" class="ch-filet" style="top: 1331px"></div>
+        <div id="ch-ligne-3" class="ch-ligne" style="top: 1333px">
+          <div id="ch-num-3" class="ch-num">04</div>
+          <div id="ch-titre-3" class="ch-titre">POLYVALENCE</div>
+        </div>
+        <div id="ch-filet-4" class="ch-filet" style="top: 1379px"></div>
+        <div id="ch-ligne-4" class="ch-ligne" style="top: 1381px">
+          <div id="ch-num-4" class="ch-num">05</div>
+          <div id="ch-titre-4" class="ch-titre">CONTACT</div>
+        </div>
+        <div id="ch-filet-5" class="ch-filet" style="top: 1427px"></div>
+      </div>
+
+      <!-- AUDIO:DEBUT (géré par scripts/sync.mjs) -->
+      <!-- AUDIO:FIN -->
+    </div>
+
+    <script>
+      (function () {
+        const C = window.CV_CONFIG;
+        const D = C.dureeTotale;
+        const I = C.intro;
+        const ORANGE = "#ff5f1f";
+        const BLANC = "#f5f5f0";
+        const GRIS = "#87878c";
+        const tl = gsap.timeline({ paused: true });
+
+        // ---- Intro : glissements nets, sans effet décoratif ----
+        tl.fromTo("#nom-texte", { y: 180 }, { y: 0, duration: 0.5, ease: "power3.out" }, I.nom);
+        tl.fromTo("#nom-filet", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.inOut" }, I.nom + 0.15);
+        tl.fromTo("#metier-1", { y: 96 }, { y: 0, duration: 0.4, ease: "power3.out" }, I.metier);
+        tl.fromTo("#metier-2", { y: 96 }, { y: 0, duration: 0.4, ease: "power3.out" }, I.metier + 0.15);
+        for (let k = 0; k <= 5; k++) {
+          const t0 = I.chapitres + 0.08 * k;
+          tl.fromTo(`#ch-filet-${k}`, { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, t0);
+          if (k < 5) {
+            tl.fromTo(
+              `#ch-ligne-${k}`,
+              { opacity: 0, y: 14 },
+              { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" },
+              t0 + 0.05,
+            );
+          }
+        }
+
+        // ---- Chapitre actif : passage en orange, l'ancien repasse en blanc ----
+        const T = C.transitionChapitre;
+        for (let k = 1; k < C.chapitres.length; k++) {
+          const t = C.chapitres[k].debut;
+          const opt = { duration: T, ease: "power2.out", immediateRender: false };
+          tl.fromTo(`#ch-num-${k - 1}`, { color: ORANGE }, { color: GRIS, ...opt }, t);
+          tl.fromTo(`#ch-titre-${k - 1}`, { color: ORANGE }, { color: BLANC, ...opt }, t);
+          tl.fromTo(`#ch-num-${k}`, { color: GRIS }, { color: ORANGE, ...opt }, t);
+          tl.fromTo(`#ch-titre-${k}`, { color: BLANC }, { color: ORANGE, ...opt }, t);
+        }
+
+        // ---- Égaliseur : hauteurs = fonction pure du temps ----
+        const eq = window.CVEgaliseur.build(C);
+        const barres = Array.from(document.querySelectorAll("#eq-barres .barre"));
+        const dessiner = (t) => {
+          const h = eq.hauteurs(t);
+          for (let i = 0; i < barres.length; i++) barres[i].style.height = h[i] + "px";
+        };
+        const horloge = { t: 0 };
+        tl.fromTo(
+          horloge,
+          { t: 0 },
+          { t: D, duration: D, ease: "none", onUpdate: () => dessiner(horloge.t) },
+          0,
+        );
+        window.addEventListener("hf-seek", (e) => dessiner(e.detail.time));
+        dessiner(0);
+
+        window.__cv = { eq, dessiner };
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+        tl.seek(0);
+      })();
+    </script>
+  </body>
+</html>
